@@ -1,0 +1,48 @@
+name: Stage the tested Orbit Pages build
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/stage-orbit.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - name: Download the public build from the tested run
+        uses: actions/download-artifact@v5
+        with:
+          name: github-pages
+          run-id: 50490494733
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/pages-build
+      - name: Stage the static site for the initial Pages branch
+        run: |
+          set -eu
+          site="$RUNNER_TEMP/site"
+          mkdir "$site"
+          tar -xf "$RUNNER_TEMP/pages-build/artifact.tar" -C "$site"
+          test -s "$site/App.js"
+          test -s "$site/App.css"
+          cmp public/index.html "$site/index.html"
+          for item in .git reading junior models .github; do test ! -e "$site/$item"; done
+          test -z "$(find "$site" -type l -print -quit)"
+          touch "$site/.nojekyll"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/pages-index"
+          git --work-tree="$site" add -f --all
+          tree=$(git write-tree)
+          commit=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -m 'Publish the Orbit static site from 8aeb9a2')
+          ref="refs/heads/orbit-stage-$GITHUB_RUN_ID"
+          git push origin "$commit:$ref"
+          echo "Prepared $tree as $commit"
+          for attempt in {1..48}; do
+            if [ "$(git ls-remote --heads origin refs/heads/gh-pages | cut -f1)" = "$commit" ]; then
+              git push --force-with-lease="$ref:$commit" origin ":$ref"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Build retained at $ref"
