@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test tests/*.test.mjs",
-    "start": "node serve.mjs"
+    "start": "node server/start.mjs",
+    "start:static": "node serve.mjs"
   },
   "dependencies": {
     "@bjorn3/browser_wasi_shim": "0.4.2",
@@ -21,11 +22,14 @@
     "pdfjs-dist": "5.4.624",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "stripe": "23.4.0",
     "tesseract.js": "7.0.0",
     "tesseract.js-core": "7.0.0"
   },
   "devDependencies": {
     "@xmldom/xmldom": "0.9.12",
-    "esbuild": "0.27.2"
+    "esbuild": "0.27.2",
+    "fake-indexeddb": "6.2.9",
+    "railway": "3.26.0"
   }
 }

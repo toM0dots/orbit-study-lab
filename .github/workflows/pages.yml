@@ -29,6 +29,8 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run build
+        env:
+          ORBIT_FAMILY_URL: ${{ vars.ORBIT_FAMILY_URL }}
       - name: Check public site
         run: |
           test -s dist/index.html

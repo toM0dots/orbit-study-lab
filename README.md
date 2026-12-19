@@ -2,17 +2,17 @@
 
 [Open Orbit Study Lab](https://tom0dots.github.io/orbit-study-lab/) · No sign-in required.
 
-Orbit is a browser-based course workspace. It has a static deployment and a desktop build for distribution as a digital download. It makes no calls to a paid inference service. It has no account management, payment service or license server.
+Orbit is a browser-based course workspace. It has a static deployment and a desktop build for distribution as a digital download. It makes no calls to a paid inference service. The free edition supports optional local profiles. A separate [family server](HOSTING.md) supports accounts, recovery and a one-time Orbit Plus pass. Sales are off until the server has a configured payment provider.
 
 ## GitHub Pages
 
-Course progress and imported files are stored by your browser for this address. Data saved on a different host or device stays there.
+Guest progress and imported files stay in this browser. Choose **Sign in → Create a profile** to start a separate encrypted workspace here. Keep your local passphrase safe. There is no recovery service for a device profile. Data saved on a different host or device stays there.
 
 The [Pages workflow](https://github.com/toM0dots/orbit-study-lab/actions/workflows/pages.yml) builds and tests changes pushed to `main` and publishes `dist/` after a successful build. Markdown-only changes skip deployment. Use **Run workflow** on `main` to republish. Keep private materials out of the repository and use relative asset paths so the app works under `/orbit-study-lab/`.
 
 ## Build
 
-Use Node 24 and npm. Run `npm ci --ignore-scripts`, `npm test`, `npm run build` and `npm start` to open the static version locally at http://127.0.0.1:8080. The build copies the OCR, math, audio, model runtime and PDF assets. Retain notices.txt and all nested notices.
+Use Node 24 and npm. Run `npm ci --ignore-scripts`, `npm test`, `npm run build` and `npm run start:static` to open the static version locally at http://127.0.0.1:8080. The build copies the OCR, math, audio, model runtime and PDF assets. Retain notices.txt and all nested notices.
 
 To produce the desktop edition after building, run node portable.mjs /absolute/path/to/a/new/Orbit. Zip that directory, including all files and nested folders. Open-Orbit.html uses embedded workers and is intended to be opened in a desktop browser after extraction. Test local disk permissions on your target system. The language models download separately. For restricted browsers, prefer HTTPS hosting.
 
@@ -38,7 +38,7 @@ To produce the desktop edition after building, run node portable.mjs /absolute/p
 
 The workspace lives in one origin and browser profile. Keep original files. Use a separate profile on shared machines. Every editor should confirm the rights to any course content supplied to students. Never put student data into the repository or bundle.
 
-Before public distribution, run a review of dependency notices and model terms, test on actual target devices and prepare appropriate support, refund and privacy information. Validate uploaded math and OCR with real course examples. The desktop package has no copy protection. For a paid hosted version, add authenticated server-side entitlements and verify payment events before granting access. Never put payment secrets into a downloadable build.
+Before public distribution, run a review of dependency notices and model terms, test on actual target devices and prepare appropriate support, refund and privacy information. Validate uploaded math and OCR with real course examples. The desktop package has no copy protection. For a paid pilot, follow the [hosting checklist](HOSTING.md) and test the full purchase and refund cycle. Never put payment secrets into a downloadable build.
 
 ## Public edition
 

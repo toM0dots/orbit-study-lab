@@ -5,6 +5,13 @@ const to="dist/"
 fs.mkdirSync(to,{recursive:true})
 for(const folder of ["reading","models","junior"])fs.rmSync(to+folder,{recursive:true,force:true})
 fs.cpSync("public",to,{recursive:true,filter:file=>!["public/reading","public/models","public/junior"].includes(file)})
+// This optional public link is the only account setting in a static build.
+if(process.env.ORBIT_FAMILY_URL){
+ const url=new URL(process.env.ORBIT_FAMILY_URL)
+ if(url.protocol!=="https:"||url.href!==url.origin+"/")throw Error("ORBIT_FAMILY_URL must be a public HTTPS origin")
+ const page=to+"index.html"
+ fs.writeFileSync(page,fs.readFileSync(page,"utf8").replace("<head>",'<head><meta name="orbit-family-url" content="'+url.origin+'">'))
+}
 function cp(from,dest){fs.cpSync("node_modules/"+from,to+dest,{recursive:true})}
 cp("@wllama/wllama/esm/single-thread/wllama.wasm","cpu.wasm")
 cp("katex/dist/katex.min.css","math/katex.min.css")

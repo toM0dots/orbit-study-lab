@@ -21,7 +21,7 @@ import {Bookmark,Check,ChevronDown,ChartNoAxesColumn,FileStack,FolderOpen,Chevro
 import {buildLesson} from "./engine"
 import {classes,restoreCourses} from "./classroom"
 import Shelf from "./Shelf"
-import {getWorkspace,saveWorkspace} from "./device"
+import {AccountRoot,AccountDialog,AccountButton,showBilling} from "./Account"
 import {openModel,unload} from "./model"
 import {Learn,Practice,Flashcards} from './Study'
 import {Icon} from './Graphs'
@@ -90,9 +90,9 @@ function CourseList({languageButton,courses,course,l,w,go,pick,close,show,mode,s
  </div>
  </dialog>
 }
-function App({initial,persistent}){
+function App({initial,persistent,space,swap,initialNotice}){
  const [w,W]=useState(()=>initial?{...defaults(),...initial,courses:restoreCourses(initial.courses)}:defaults()),[mode,setMode]=useState("Home")
- const [modal,M]=useState(null),[notification,N]=useState(persistent?"":"Private session. Progress can’t be saved in this browser.")
+ const [modal,M]=useState(()=>space.openAccount||showBilling()?{type:"account"}:null),[notification,N]=useState(persistent?"":"Private session. Progress can’t be saved in this browser.")
  const [nav,toggleNav]=useState(false),[chat,toggleChat]=useState(false),[drop,D]=useState(false)
  const [model,updateModel]=useState("off"),[modelNote,mNote]=useState("")
 
@@ -177,7 +177,7 @@ function App({initial,persistent}){
   const before=resetting.current?null:previous.compact
   resetting.current=false
   prior.current={w,compact}
-  saveWorkspace(compact,before).catch(()=>{
+  space.save(compact,before).catch(()=>{
    if(prior.current.w===w)prior.current=previous
    notify("Storage is full or unavailable. Changes may not be saved.")
   })
@@ -233,6 +233,7 @@ function App({initial,persistent}){
  {(home||course.classroom)&&languageButton(home?null:course)}
  <button className="import-trigger" aria-label="Add materials" onClick={()=>add(home?"new":course.id)}><Plus size={18}/><span>Add materials</span></button>
  {home?<Icon label="Settings" onClick={()=>show("settings")}><Settings/></Icon>:<Icon label={progress.saved?"Remove bookmark":"Bookmark lesson"} cls={progress.saved?"accent":""} onClick={()=>record({saved:!progress.saved})}><Bookmark fill={progress.saved?"currentColor":"none"}/></Icon>}
+ {home&&<AccountButton space={space} zh={isZh} open={()=>show("account")}/>}
  </div>
  </header>
  <div ref={main} tabIndex={-1} className="scroller">
@@ -254,6 +255,7 @@ function App({initial,persistent}){
  </React.Fragment>}
  </div>
  </main>
+ {modal?.type==="account"&&<AccountDialog {...{space,initialNotice,close}} zh={isZh} swap={profile=>swap(!profile.initial&&profile.name?{...profile,initial:{...defaults(),language:w.language}}:profile)}/>}
  {modal?.type==="check"&&<CheckIn {...{w,courses,coach,go,home}} initial={modal.lesson} tiny={modal.tiny} saved={modal.saved}/>}
  {chat&&<Tutor key={chatLesson.id} {...tabProps} l={chatLesson} progress={w.progress[chatLesson.id]||{}} record={v=>recordAt(chatLesson,v)} coach={coach} context={chat} rate={w.rate} setRate={rate=>patch({rate})} course={chatCourse} close={()=>toggleChat(false)} mode={model} settings={()=>show("settings")}/>}
 
@@ -266,4 +268,4 @@ function App({initial,persistent}){
  </div></Locale.Provider>
 }
 const root=createRoot(document.getElementById("root"))
-getWorkspace().then(w=>root.render(<App initial={w} persistent/>)).catch(()=>root.render(<App/>))
+root.render(<AccountRoot App={App}/>)

@@ -9,3 +9,6 @@ dist/
 /public/models/
 /public/reading/
 /public/junior/
+
+.orbit-data/
+*.sqlite*
