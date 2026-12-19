@@ -1,5 +1,7 @@
 # Orbit
 
+[Open Orbit Study Lab](https://orbit-study-lab.tom0dota.chatgpt.site) · No sign-in required.
+
 Orbit is a browser-based course workspace. It has a static deployment and a desktop build for distribution as a digital download. It makes no calls to a paid inference service. It has no account management, payment service or license server.
 
 ## Build
