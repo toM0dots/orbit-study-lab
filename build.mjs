@@ -1,5 +1,6 @@
 import {build} from "esbuild"
 import fs from 'node:fs'
+import {createHash} from 'node:crypto'
 import {gunzipSync,gzipSync} from 'node:zlib'
 const to="dist/"
 fs.mkdirSync(to,{recursive:true})
@@ -38,4 +39,10 @@ fs.writeFileSync(to+"notices.txt",notes.join("\n\n"))
 const out=await build({external:["./plates/*"],entryPoints:["src/App.jsx","src/inference.js"],bundle:true,splitting:true,outdir:to,minify:true,format:"esm",target:["safari16.4","chrome117","firefox120"],define:{"process.env.NODE_ENV":'"production"'},legalComments:"eof",chunkNames:"part-[hash]",metafile:true})
 const keep=new Set(Object.keys(out.metafile.outputs))
 for(let file of fs.readdirSync(to))if(file.startsWith("part-")&&!keep.has(to+file))fs.rmSync(to+file)
+// A returning browser can otherwise keep the previous entry point after deploy.
+const html=fs.readFileSync(to+"index.html","utf8").replace(/"\.\/(App\.(?:css|js))"/g,(_,asset)=>{
+ const digest=createHash("sha256").update(fs.readFileSync(to+asset)).digest("hex").slice(0,16)
+ return '"./'+asset+'?v='+digest+'"'
+})
+fs.writeFileSync(to+"index.html",html)
 console.log("Built Orbit",keep.size,"bundles")

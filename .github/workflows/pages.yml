@@ -36,6 +36,10 @@ jobs:
           test -s dist/index.html
           test -s dist/App.js
           test -s dist/App.css
+          for asset in App.css App.js; do
+            digest=$(sha256sum "dist/$asset" | cut -c1-16)
+            grep -Fq "./$asset?v=$digest" dist/index.html
+          done
           for d in reading junior models; do
             test ! -e "dist/$d"
           done
