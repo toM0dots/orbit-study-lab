@@ -37,22 +37,60 @@ jobs:
           for d in reading junior models; do
             test ! -e "dist/$d"
           done
-      - uses: actions/upload-pages-artifact@v4
+      - name: Record the source revision
+        run: echo "$GITHUB_SHA" > dist/revision.txt
+      - uses: actions/upload-artifact@v6
         with:
-          path: dist
+          name: orbit-site
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
 
-  deploy:
+  publish:
     needs: build
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     permissions:
+      contents: write
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+      - uses: actions/download-artifact@v7
+        with:
+          name: orbit-site
+          path: ${{ runner.temp }}/site
+      - name: Update the GitHub Pages publishing branch
+        run: |
+          set -eu
+          site="$RUNNER_TEMP/site"
+          test -s "$site/index.html"
+          test -s "$site/App.js"
+          test "$(cat "$site/revision.txt")" = "$GITHUB_SHA"
+          test -z "$(find "$site" -type l -print -quit)"
+          for d in .git .github reading junior models; do test ! -e "$site/$d"; done
+          touch "$site/.nojekyll"
+          if test -f CNAME; then cp CNAME "$site/CNAME"; fi
+          git --work-tree="$site" add -f --all
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish Orbit from $GITHUB_SHA"
+            git push origin HEAD:refs/heads/gh-pages
+          fi
+      - name: Request a build from the configured Pages branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+      - name: Verify the live revision
+        run: |
+          for attempt in {1..30}; do
+            current=$(curl -fsSL --max-time 8 "https://tom0dots.github.io/orbit-study-lab/revision.txt?sha=$GITHUB_SHA&attempt=$attempt" || true)
+            if [ "$current" = "$GITHUB_SHA" ]; then
+              echo 'Published https://tom0dots.github.io/orbit-study-lab/'
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "::error::The expected GitHub Pages revision is not live yet."
+          exit 1
