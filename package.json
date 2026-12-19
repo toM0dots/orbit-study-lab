@@ -1,0 +1,31 @@
+{
+  "name": "orbit-study",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "start": "node serve.mjs"
+  },
+  "dependencies": {
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "@echogarden/flite-wasi": "0.1.1",
+    "@huggingface/transformers": "3.8.1",
+    "@mlc-ai/web-llm": "0.2.89",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@wllama/wllama": "2.4.0",
+    "fflate": "0.8.2",
+    "katex": "0.16.28",
+    "lucide-react": "0.562.0",
+    "pdfjs-dist": "5.4.624",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0"
+  },
+  "devDependencies": {
+    "@xmldom/xmldom": "0.9.12",
+    "esbuild": "0.27.2"
+  }
+}

@@ -1,0 +1,82 @@
+@media(min-width:851px){.shelf .covers{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.3vw,26px)}.shelf .class-name{font-size:clamp(1.04rem,1.68vw,1.22rem)}.shelf .card-detail{font-size:.91rem}}
+@media(min-width:681px) and (max-width:850px){.shelf .covers{grid-template-columns:1fr 1fr;gap:24px}.shelf{max-width:680px}}
+.shelf .painting.cover-3{background:#b95738 url("./plates/geometric.svg") center / cover}
+.model-cn{display:block;color:var(--secondary);font-size:.82rem;font-weight:400;line-height:1.48;margin-top:3px;white-space:normal}
+.book-link{text-align:center;line-height:1.4;margin:8px auto 0}
+.book-link>button{min-height:39px;color:var(--action);font-size:.94rem;flex-wrap:wrap;gap:6px 9px;border-radius:10px;padding:6px 10px}
+.book-link>button:hover{background:var(--sky)}
+.book-link>button span[lang]{color:var(--muted);padding-right:10px;border-right:1px solid var(--ring)}
+.book-link+.lead-question{margin-top:8px}
+dialog.geometry-reader{width:min(94vw,855px);max-width:none;max-height:none;overflow:hidden;outline:none;text-align:left;letter-spacing:normal;color:var(--deep)}
+.book-frame{background:var(--bg);height:min(92dvh,940px);display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-size:1rem}
+.book-bar,.book-foot,.book-caption,.book-credit,.book-utilities,.book-finder,.book-count,.check-model,.checked-model,.book-source{display:flex;align-items:center;gap:10px}
+.book-bar,.book-foot,.book-caption,.book-credit{justify-content:space-between}
+.book-bar,.book-foot{flex-shrink:0;padding:11px 20px;min-height:63px;border-bottom:1px solid var(--line)}
+.book-bar{display:grid;grid-template-columns:1fr auto 1fr;gap:0}
+.book-bar>button:last-child{justify-self:end}
+.book-bar>button:first-child{justify-self:start}
+.geometry-reader button:not(.primary){border-radius:9px;min-height:40px;padding:6px 10px;color:var(--action)}
+.geometry-reader button:not(.primary):hover{background:var(--sky)}
+.geometry-reader .book-count button{color:var(--deep);font-weight:560;padding:6px}
+.book-count select,.book-finder select{background:var(--bg);border:none;padding:6px 1px;max-width:135px}
+.book-paper{overflow:auto;overscroll-behavior:contain;flex:1;padding:0 30px 9px;scrollbar-gutter:stable;min-height:0}
+.book-caption,.book-credit,.book-utilities,.check-model,.book-source{flex-wrap:wrap}
+.book-caption{padding:19px 0 13px;font-size:.94rem}
+.book-source{color:var(--secondary);gap:6px}
+.book-tabs{display:flex;align-items:center;gap:2px;background:var(--tray);padding:3px;border-radius:11px}
+.geometry-reader .book-tabs button{font-size:.91rem;min-height:34px;color:var(--secondary);border-radius:8px}
+.geometry-reader .book-tabs button[aria-pressed=true]{background:var(--bg);color:var(--deep);box-shadow:0 1px 4px #172b4717}
+.book-scroll{overflow:auto;border-radius:10px;border:1px solid var(--line);background:white}
+.book-print{padding:2%}
+.scan small{position:absolute;inset:20px 0;text-align:center;color:#54657c}.scan{position:relative;min-height:36px;background:white;overflow:hidden;width:100%}
+.scan+.scan{margin-top:6px}
+.scan img{display:block;width:100%;height:auto;max-width:none}
+.book-utilities{gap:0;margin:7px 0}
+.book-utilities button{font-size:.94rem}
+.book-utilities button:nth-last-child(2){margin-left:auto}
+.book-hint{background:var(--sky);padding:15px 18px;border-radius:12px;margin-bottom:12px}
+.book-hint p+p{margin-top:6px}
+.book-notes summary{font-size:.94rem;cursor:pointer;color:var(--secondary);padding:9px}
+.book-notes textarea,.book-finder,.check-model input{border:1px solid var(--ring);border-radius:11px;background:var(--bg);padding:10px 13px}
+.book-notes textarea{display:block;width:100%;resize:vertical;margin-top:4px}
+.book-credit{border-top:1px solid var(--line);margin-top:16px;padding-top:9px;gap:0}
+.geometry-reader .book-credit button{font-size:.88rem}
+.geometry-reader .book-credit button:last-child{color:var(--secondary)}
+.book-foot{border-top:1px solid var(--line);border-bottom:none;justify-content:flex-end;gap:6px}
+.book-foot span{margin-right:auto;font-size:.91rem;color:var(--secondary);font-variant-numeric:tabular-nums}
+.geometry-reader .book-foot button[aria-pressed=true]{color:var(--green);background:var(--select)}
+.geometry-reader button.primary{padding:9px 17px;min-height:40px}
+.book-finder{position:sticky;top:0;box-shadow:0 -18px var(--bg),0 4px 16px #1d29400b;margin:15px 0}
+.book-finder input{min-width:0;flex:1;background:none;border:none;padding:6px 0}
+.book-index section{margin:24px 0}
+.book-index h3{font-size:1rem;line-height:1.5;margin-bottom:8px}
+.book-index h3 span{font-size:.94rem;color:var(--secondary);font-weight:400;margin-left:5px}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px}
+.geometry-reader .book-grid button{display:flex;gap:2px;border:1px solid var(--line);font-size:.9rem;min-height:42px;justify-content:center;padding:4px}
+.geometry-reader .book-grid button[aria-current=true]{border-color:var(--action);background:var(--sky)}
+.geometry-reader .book-grid button.is-solved{color:var(--green)}
+.geometry-reader .book-grid svg.lucide-flag{color:#bf7121}
+.paired{max-width:580px;margin:18px auto 26px}
+.paired h3{font-size:1.14rem;line-height:1.55;font-weight:500}
+.question-figure{width:min(100%,440px);margin:18px auto 24px;background:var(--canvas);border-radius:14px}
+.check-model input{min-width:100px;width:8rem;flex:1}
+.checked-model{color:var(--green)}
+.paired p,.paired small{display:block;margin-top:10px}
+@media(max-width:600px){
+ dialog.geometry-reader{width:100%;height:100dvh;border-radius:0}
+ .book-frame{height:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+ .book-paper{padding:0 13px 10px;scrollbar-gutter:auto}
+ .book-bar,.book-foot{padding:8px 10px}
+ .book-count,.book-foot{gap:1px}
+ .book-caption{justify-content:center;padding-top:12px}
+ .book-foot span{font-size:.82rem;max-width:78px}
+ .geometry-reader .book-foot button,.geometry-reader .book-utilities button{padding:6px;font-size:.9rem;gap:4px}
+ .geometry-reader .book-search{padding:5px;font-size:0;gap:0}
+ .book-finder{gap:5px;padding:7px}
+ .book-link>button{font-size:.88rem}
+ .book-link>button span[lang]{max-width:100%;padding-right:4px}
+ .geometry-reader .book-credit button{font-size:.82rem}
+ .book-utilities svg{width:16px}
+}
+
+.book-name{margin:13px 0 0;font-size:.92rem;color:var(--secondary)}

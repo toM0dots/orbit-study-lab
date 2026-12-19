@@ -1,0 +1,92 @@
+/* An ungraded introduction above the existing saved lesson. */
+.journey .discovery-tabs{margin-top:16px}
+.journey .discovery-tabs button{min-height:36px}
+.journey:is(.exploring,.learning-method) .lead-question{margin-top:13px}
+.lesson.journey-page:has(.learning-method){max-width:calc(58rem + 2 * var(--inset))}
+.method-stage{display:grid;gap:clamp(20px,3vw,36px);grid-template-columns:minmax(0,1.28fr) minmax(17rem,1fr);align-items:center;margin:clamp(15px,3vh,34px) auto 0}
+.method-figure,.method-info{min-width:0}
+.lesson.journey-page .method-figure :is(.class-plate,.scene-wrap,.plate){margin:0 auto;width:100%;max-width:100%}
+.method-figure .scene-slider{width:100%;gap:10px;font-size:.95rem}
+.method-figure .scene-tabs button{padding-inline:12px}
+.method-given{margin:10px auto 0;color:var(--secondary);text-align:center;font-size:.93rem;text-wrap:balance}
+.method-info h2{font:530 clamp(1.5rem,2.3vw,1.95rem)/1.19 var(--book);letter-spacing:-.025em;text-wrap:balance}
+.method-info>p,.lab-takeaway p{font-size:1rem;color:var(--copy);line-height:1.5}
+.method-info>p{margin:9px 0 14px}
+.method-info ol{padding:0;list-style:none}
+.method-info li+li{margin-top:3px}
+.method-info button{width:100%;min-height:46px;border-radius:12px;padding:9px 12px;gap:.75rem;justify-content:flex-start;color:var(--copy);text-align:left;line-height:1.35;font-size:1rem}
+.step-number{background:var(--tray);color:var(--secondary);font-size:.86rem;display:grid;place-items:center;flex-shrink:0;width:25px;height:25px;border-radius:50%;font-variant-numeric:tabular-nums}
+.method-info button:hover{background:var(--hover)}
+.method-info button[aria-pressed=true]{background:var(--sky);color:var(--action);font-weight:580}
+.method-info button[aria-pressed=true] .step-number{background:var(--solid);color:white}
+.step-result{margin-top:12px;border-top:1px solid var(--ring);padding-top:13px;min-height:4.25rem}
+.step-result p{font:500 1.16rem/1.45 var(--book);overflow-wrap:anywhere}
+.step-result .method-check{font:.94rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin-top:8px;color:var(--green)}
+.lab-stage{margin:15px auto 0;max-width:37rem}
+.lab-drawing{background:#f6f9fd;border-radius:19px;border:1px solid #e4ebf4;overflow:hidden;color:#243e5c}
+.lab-drawing>svg{width:100%;height:auto;display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.lab-drawing .drag-stage{touch-action:pan-y;user-select:none;cursor:ew-resize}
+.lab-toolbar{display:flex;align-items:center;padding:8px 15px 11px;min-height:58px;gap:12px;border-top:1px solid #e2eaf4;background:#eef4fb}
+.lab-toolbar button{height:41px;width:41px;flex:none;border-radius:50%;color:#315e98;background:#fff;box-shadow:0 1px 4px #39598112}
+.lab-toolbar .lab-play{color:white;background:#2b5d9c}
+.lab-play svg{margin-left:1px}
+.lab-read{display:flex;align-items:stretch;flex:1;min-width:0}
+.lab-read div{text-align:center;flex:1;min-width:0;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:3px 11px;line-height:1.25}
+.lab-read div+div{border-left:1px solid #cedceb}
+.lab-read span{font-size:.92rem;color:#435b7c}
+.lab-read b{font-size:1.25rem;font-weight:590;color:#235d9f;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lab-read div+div b{color:#067566}
+.lab-read small{font-size:.86em;font-weight:500}
+.lab-controls{padding:9px 4px 3px}
+.lab-knob{display:flex;gap:1rem;align-items:center;min-height:44px;font-size:.97rem}
+.lab-knob>span{width:8rem;color:var(--copy);line-height:1.25}
+.lab-knob input{flex:1;margin:0;accent-color:var(--action);min-width:2.25rem;cursor:ew-resize;height:44px;background:transparent}
+.lab-knob output{font-weight:560;color:var(--deep);font-variant-numeric:tabular-nums;width:5.85rem;text-align:right;white-space:nowrap}
+.lab-knob .scene-tabs{margin:3px 0 3px auto;display:flex;flex:1}
+.lab-knob .scene-tabs button{padding:6px 10px;min-height:36px;flex:1}
+.lab-takeaway{text-align:center;max-width:34rem;margin:9px auto 0;text-wrap:balance}
+.lab-takeaway p+p{margin-top:6px;color:var(--action);font-size:1.11rem;font-family:var(--book);white-space:pre-wrap}
+.discovery-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px clamp(14px,3vw,32px);margin-top:21px;color:var(--action)}
+.discovery-actions .primary{border-radius:24px;padding-inline:22px;min-height:44px}
+.discovery-actions .listen{margin:0}
+.journey-page:has(.learning-method,.exploring){padding-top:clamp(10px,1.7vh,24px)}
+@media(max-width:800px){
+ .method-stage{grid-template-columns:minmax(0,1fr);gap:20px;max-width:36rem;margin-top:20px}
+ .method-figure{max-width:27rem;margin:auto;width:100%}
+ .method-info{max-width:29rem;margin:auto;width:100%}
+ .method-info h2{text-align:center}
+ .method-info>p{text-align:center;text-wrap:balance}
+ .method-figure .scene-tabs button{font-size:.88rem}
+}
+@media(max-width:540px){
+ .lab-knob{font-size:.92rem;gap:.6rem}
+ .lab-knob>span{width:5.4rem}
+ .lab-knob output{width:5rem}
+ .lab-knob .scene-tabs button{font-size:.88rem;padding-inline:6px}
+ .lab-toolbar{gap:4px;padding:9px 7px}
+ .lab-toolbar button{width:37px;height:37px}
+ .lab-read{gap:0}
+ .lab-read span{font-size:.8rem}
+ .lab-read b{font-size:1.05rem}
+ .lab-read div{padding-inline:3px;flex-direction:column;align-items:center}
+ .lab-controls{padding-inline:0}
+ .journey .discovery-tabs button{padding-inline:14px;font-size:.91rem}
+ .method-stage{margin-top:13px;gap:14px}
+ .lab-takeaway p{font-size:.96rem}
+ .lab-takeaway p+p{font-size:1.04rem}
+ .method-info button{font-size:.96rem}
+ .discovery-actions{margin-top:15px}
+}
+.lesson .method-figure .method-plot{margin:0 auto;width:100%;background:var(--canvas);border-radius:14px}
+.method-plot svg{width:100%;height:auto;display:block;font-family:var(--book)}
+.math-control{display:flex;align-items:center;gap:.75rem;font-size:.94rem;color:var(--secondary);padding-inline:5%}
+.math-control span{flex-shrink:0}
+.math-control input[type=range],.lab-knob input[type=range]{cursor:ew-resize;min-width:3.3rem;height:44px}
+.math-control output{min-width:3rem;text-align:right;color:var(--deep);font-variant-numeric:tabular-nums}
+.test-result{text-align:center;font-size:1.05rem;color:var(--green);font-variant-numeric:tabular-nums}
+@media(max-width:370px){
+ .math-control{gap:.45rem;padding-inline:0;font-size:.89rem}
+ .lab-knob{gap:6px}
+ .lab-knob .scene-tabs button{font-size:.84rem;padding-inline:3px}
+ .lab-knob output{width:4.65rem}
+}

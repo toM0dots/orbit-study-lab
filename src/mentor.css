@@ -1,0 +1,87 @@
+
+/* One unobtrusive invitation. The lesson stays in place under the quick check. */
+.daily,.daily-actions,.micro-actions,.coach-title,.probe-entry,.practice-help,.gentle,.activity-tools,.help-ideas{display:flex;gap:14px;align-items:center}
+.mira-face{flex:none;border-radius:50%;object-fit:cover;background:var(--tray)}
+.daily{padding:16px 0 18px;border-top:1px solid var(--line);gap:16px;text-align:left}
+.daily .mira-face,.coach-title .mira-face{width:45px;height:45px}
+.daily b,.coach-title b,.note-row h4,.start-check b{font-weight:580;letter-spacing:-.015em;color:var(--deep)}
+.daily p,.check-intro,.coach-title p,.note-row p,.start-check small,.gentle div{color:var(--secondary);font-size:.96rem;line-height:1.5}
+.daily p{margin:3px 0 0}
+.daily-actions{margin-left:auto;gap:21px}
+.daily .soft{min-height:44px;color:var(--action);background:var(--sky);white-space:nowrap}
+.later,.manual-start.textbtn,.coach-link.textbtn,.gentle button,.practice-help button,.activity-tools .textbtn,.micro-actions .textbtn,.help-ideas .textbtn{font-size:.94rem;min-height:42px;color:var(--action);font-weight:500;gap:7px}
+.later{color:var(--secondary);white-space:nowrap}
+.coach-link.textbtn{color:var(--secondary)}
+.later:hover,.guide-inline>.coach-link:hover{color:var(--action);text-decoration:underline}
+.guide-inline>.coach-link,.guide-inline>.gentle{margin-left:67px}
+.guide-inline>.coach-link{padding:5px 0;min-height:40px}
+.gentle,.practice-help,.activity-tools,.help-ideas,.micro-actions{flex-wrap:wrap;gap:2px 20px}
+.gentle{margin:10px 0 3px;align-items:center}
+.gentle div{flex:1 1 11.5rem;min-width:0;color:var(--copy);text-wrap:pretty}
+.gentle button{padding-inline:0}
+.gentle .later{color:var(--secondary)}
+.activity-tools{margin-top:6px;justify-content:center}
+.activity-tools .gentle{width:100%;flex-basis:100%}
+.activity-tools .coach-link{order:1}
+.practice-help{margin:12px 0 6px;gap:19px;justify-content:center}
+.help-ideas{justify-content:flex-start;margin-bottom:2px}
+.help-ideas .textbtn{font-size:.93rem}
+.micro-actions{margin:12px 0 0;justify-content:space-between;gap:6px 14px}
+.micro-actions .primary{white-space:normal;text-wrap:balance}
+.coach-title{gap:13px}
+.coach-title small,.note-row small{display:block;color:var(--secondary);line-height:1.45;font-size:.88rem}
+.coach-title b{display:block;margin-top:3px;font-size:1.04rem}
+.check-intro{margin:16px 0 0}
+.try-one h3{margin:18px 0 21px;letter-spacing:-.022em;font:500 clamp(1.34rem,4vw,1.6rem)/1.37 var(--book);color:var(--deep);text-wrap:pretty}
+.check-options{display:flex;gap:9px;flex-wrap:wrap}
+.check-options button{flex:1 1 6rem;font-weight:500;font-size:1.045rem;gap:7px;border:1px solid var(--card-edge);background:var(--sky);color:var(--action);border-radius:12px;min-height:49px;padding:10px 13px;line-height:1.32;white-space:normal}
+.check-options button:not(:disabled):hover{border-color:var(--action)}
+.check-options button:disabled{opacity:.66}
+.check-options button.fits{color:var(--green);background:transparent;border-color:var(--green);opacity:1}
+.check-options button.other{color:var(--secondary);text-decoration:line-through}
+.probe-entry input{background:var(--tray);color:var(--deep);padding:12px;width:100%;min-width:5rem;flex:1;font-size:1rem;min-height:48px;border-radius:12px;border:1px solid var(--ring)}
+.probe-art{background:var(--canvas);font-family:var(--book);display:block;width:min(100%,26rem);height:auto;margin:16px auto 0;border-radius:12px}
+.probe-hint,.result-check{color:var(--copy);margin-top:18px;font-size:1rem;line-height:1.57;text-wrap:pretty}
+.probe-hint{color:var(--action)}
+.result-check:focus{outline:none}
+.result-check b{font-weight:560;color:var(--deep)}
+.result-check p{margin-top:5px}
+.result-check .micro-actions{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.result-check .primary{font-size:.96rem}
+.prior-step,.start-check>button{color:var(--action);padding:14px 0;border-top:1px solid var(--line);width:100%;text-align:left;justify-content:space-between;gap:8px;line-height:1.4}
+.prior-step{margin-top:13px;min-height:44px}
+.start-check .coach-title{margin:0 0 20px}
+.start-check small{display:block}
+.learning-notes{margin-top:20px;border-top:1px solid var(--line)}
+.learning-notes summary{cursor:pointer;color:var(--action);padding:13px 0;min-height:44px;font-size:.98rem}
+.note-row{padding:16px 0 8px;border-bottom:1px solid var(--line)}
+.note-row h4{margin:5px 0;font-size:1.05rem}
+.note-row summary{font-size:.9rem;padding-block:10px}
+.note-row ul{padding-left:1.15rem;font-size:.94rem;line-height:1.6;color:var(--copy)}
+.note-row .micro-actions{margin-top:0}
+.sheet .model-choices{display:grid;gap:9px;margin-top:14px}
+.model-choices button{justify-content:space-between;flex-wrap:wrap;min-height:48px;white-space:normal;text-align:left}
+.model-choices .sub{font-weight:400;color:var(--secondary);font-size:.9rem}
+@media(max-width:650px){
+ .daily{gap:8px 12px;display:grid;grid-template-columns:42px 1fr;align-items:start}
+ .daily-actions{grid-column:2;margin-left:0;gap:20px}
+ .daily .mira-face{width:40px;height:40px}
+ .daily p{font-size:.935rem}
+ .guide-inline>.coach-link,.guide-inline>.gentle{margin-left:0}
+ .guide-inline>.coach-link{width:100%;justify-content:flex-start;padding-left:2px}
+ .gentle div{flex-basis:100%}
+ .gentle{margin:6px 0}
+ .sheet .try-one h3{margin:14px 0 16px;font-size:1.36rem}
+ .check-options button{min-width:0;flex-basis:5rem;font-size:1rem;overflow-wrap:anywhere;padding:9px}
+ .probe-entry{gap:8px}
+ .micro-actions{gap:4px 10px}
+ .probe-entry .primary{padding-inline:12px}
+ .sheet .field .selectWrap{max-width:60%}
+ .try-one .check-options:has(button:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+.try-one .picked{color:var(--secondary);font-size:.95rem;margin:0 0 12px}
+.one-decision{outline:none;line-height:1.5;font-weight:530;margin:12px 0 0}
+.one-decision .check-options{margin-top:14px}
+.one-decision .check-options button{white-space:normal;font-size:1rem;flex:1 1 126px}
+.one-decision .later{padding:10px 0 0}

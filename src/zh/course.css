@@ -1,0 +1,22 @@
+.lang-pick{display:inline-flex;align-items:center;gap:6px;font-size:.91rem;color:var(--copy);min-height:40px;white-space:nowrap}
+.nav-scroll .lang-pick{color:var(--action);margin:6px 0 0;gap:4px}
+.lang-pick:hover{color:var(--action)}
+:lang(zh-Hans) :is(h1,h2,h3,.class-name,.lead-question,.xp-prompt,.story-position,.lesson-spine,.nav-item,.xp-reading,.guide-speech){letter-spacing:normal}
+:lang(zh-Hans) :is(.lead-question,.xp-prompt,.guide-speech p,.story-more p,.solution-lines li,.j-task,.coaching){line-height:1.67}
+:lang(zh-Hans) .story-progress{gap:8px}
+:lang(zh-Hans) :is(.quick button,.possibilities button,.xp-matches button,.xp-pool button){white-space:normal;line-height:1.5}
+:lang(zh-Hans) .continue{letter-spacing:0}
+@media(max-width:780px){
+ .topbar:has(.subject) .header-tools{gap:12px}
+ .topbar:has(.subject) .brandgroup,.topbar .subject{min-width:0}
+ .topbar .subject>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .topbar .subject svg{flex-shrink:0}
+ .topbar:has(.subject) .lang-pick svg{display:none}
+}
+@media(max-width:540px){
+ .topbar:has(.subject) .import-trigger{display:none}
+ .topbar:has(.subject) .header-tools{gap:8px}
+ .topbar:has(.subject) .brandgroup{flex:1 1 auto;overflow:hidden}
+ .topbar .header-tools{flex-shrink:0}
+ .topbar .lang-pick{padding-inline:4px}
+}

@@ -1,0 +1,162 @@
+/* Keep an uninterrupted reading column. Nothing moves unless the student acts. */
+.journey-page{max-width:calc(46rem + 2 * var(--inset));padding-top:clamp(1rem,3vh,2.3rem);padding-bottom:4rem}
+.journey-page[hidden]{display:none}
+.journey{color:var(--deep)}
+.journey :is(section,.worked-story):focus,.journey div:focus,.practice-set h2:focus{outline:none}
+.story-progress,.story-position,.guide-speaking,.guide-buttons,.scene-slider,.story-options,.reading-nav,.advance-actions,.possibilities,.depth-tools,.done-note,.scene-tabs{display:flex;align-items:center}
+.story-progress{color:var(--secondary);font-size:.91rem;gap:1.2rem;justify-content:center;margin-bottom:6px}
+.story-progress button{min-height:42px;text-align:left}
+.story-position{white-space:nowrap;gap:.45rem}
+.story-position:before{content:"";height:14px;width:1px;background:var(--ring);margin-right:.65rem}
+.story-top h1,.bridge{font:500 clamp(2.34rem,4.25vw,3.38rem)/1.1 var(--book);color:var(--deep);text-align:center;letter-spacing:-.04em;text-wrap:balance}
+.lead-question{max-width:39rem;font-size:clamp(1.08rem,1.55vw,1.23rem);line-height:1.52;color:var(--copy);letter-spacing:-.015em;margin:15px auto 0;text-align:center;text-wrap:balance}
+.lesson.journey-page .class-plate{margin:20px auto 22px;width:100%;max-width:min(39rem,75vh)}
+.scene-wrap{max-width:38rem;margin:20px auto 28px}
+.lesson .scene-play{margin:0 auto;max-width:min(37rem,66vh);background:var(--canvas);border-radius:14px}
+.scene-play svg,.beyond svg{width:100%;height:auto;display:block;font-family:var(--book);font-variant-numeric:tabular-nums}
+.scene-slider{gap:17px;color:var(--secondary);margin:6px auto 0;width:min(93%,29rem);font-size:1rem;min-height:44px}
+.scene-slider input{height:44px;flex:1;accent-color:var(--action);min-width:5rem;width:100%;cursor:ew-resize;margin:0;background:transparent}
+.scene-slider output{min-width:3.65rem;color:var(--deep);font-weight:550;font-variant-numeric:tabular-nums;text-align:right}
+.scene-tabs{margin:4px auto 0;width:fit-content;padding:4px;border-radius:13px;background:var(--tray);gap:4px}
+.scene-tabs button{border-radius:10px;min-height:41px;padding:6px 20px;font-size:.95rem;color:var(--secondary)}
+.scene-tabs button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 5px #13355522;color:var(--deep);font-weight:580}
+.lesson-spine{max-width:42rem;margin:0 auto}
+.guide-inline{margin-top:24px;padding:2px 0 0}
+.guide-speaking{gap:16px}
+.guide-speech{flex:1;min-width:0}
+.guide-speech p,.think h2{font:540 clamp(1.04rem,1.48vw,1.15rem)/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.015em;color:var(--deep)}
+.guide-speech .guide-reply{font-size:.985rem;color:var(--secondary);font-weight:400;margin:0 0 5px}
+.guide-buttons .icon{color:var(--action);width:44px;height:44px}
+.guide-buttons .icon:first-child{background:var(--sky)}
+.guide-buttons .icon svg{width:21px;height:21px}
+.guide-speaking .portrait{width:51px;height:51px}
+.guide-options{margin:11px 0 0 67px}
+.guide-options button,.possibilities button{border-radius:12px;border:1px solid var(--card-edge);padding:11px 20px;min-height:46px;font-size:1rem;text-align:left;color:var(--action);background:var(--sky)}
+.guide-options .reveal{background:none;color:var(--secondary);font-size:.94rem;border-color:transparent;padding-inline:8px}
+.guide-options .reveal:hover{border-color:transparent;text-decoration:underline}
+.journey .story-options,.reading-nav,.depth-tools,.advance-actions,.possibilities{flex-wrap:wrap}
+.story-options{margin-top:28px;border-top:1px solid var(--line);padding-top:13px;gap:4px clamp(1.2rem,4vw,2.3rem);justify-content:center}
+.story-options button,.reading-nav button{min-height:44px;gap:7px;font-weight:470;font-size:.945rem;color:var(--secondary)}
+.story-options button:hover,.reading-nav button:hover,.story-progress button:hover{color:var(--action);text-decoration:underline;text-underline-offset:3px}
+.story-options button:first-child,.topbar .header-tools .header-practice{color:var(--action)}
+.story-options button svg{width:18px;height:18px}
+.reading-nav{gap:12px;justify-content:space-between;margin-top:32px}
+.reading-nav button{font-size:.9rem}
+.worked-story{margin:25px auto 0}
+.visual-insight{font-size:1.13rem;line-height:1.58;letter-spacing:-.016em}
+.solution-lines{list-style:none;padding:0 0 0 24px;border-left:2px solid var(--card-edge);margin:20px 0 8px;color:var(--deep);font:normal 1.27rem/1.4 var(--book)}
+.solution-lines li{padding-block:5px;position:relative;overflow-wrap:anywhere}
+.solution-lines li::before{content:"";border-radius:50%;background:var(--card-edge);width:8px;height:8px;position:absolute;top:calc(50% - 4px);left:-29px}
+.solution-lines li.final-line{color:var(--action);font-weight:600}
+.solution-lines li.final-line:before{background:var(--action)}
+.depth-tools{gap:20px;align-items:flex-start;justify-content:space-between}
+.depth-tools .listen{font-weight:450;color:var(--action)}
+.story-more{min-width:0;flex:1}
+.story-more summary{cursor:pointer;min-height:44px;line-height:1.55;font-size:.975rem;padding:10px 0;color:var(--action);font-weight:500}
+.story-more[open]{flex:0 0 100%}
+.story-more p{color:var(--copy);line-height:1.65;font-size:1.04rem;margin-bottom:12px}
+.story-more .math{margin:0 0 10px}
+.live-try,.extension-story,.end-story{padding-top:32px;margin-top:26px;border-top:1px solid var(--line)}
+.act-title{font-size:.97rem;color:var(--action);font-weight:580;margin-bottom:12px}
+.possibilities{margin:15px 0;gap:12px}
+.possibilities button:hover{border-color:var(--action)}
+.possibilities .correct-choice{color:var(--green);border-color:var(--green);opacity:1;background:none}
+.possibilities .crossed{text-decoration:line-through;opacity:.68}
+.coaching{color:var(--action)}
+.done-note{font-size:.96rem;color:var(--green);justify-content:center;gap:7px}
+.bridge{font-size:clamp(1.5rem,3.3vw,2rem);letter-spacing:-.02em;line-height:1.32;margin:12px 0 22px}
+.advance-actions{justify-content:center;gap:10px 22px}
+.advance-actions button{min-height:45px;text-align:center;white-space:normal}
+.advance-actions .primary{background:#2a568d;border-radius:13px}
+.beyond{max-width:30rem;margin:0 auto 16px}.beyond svg{background:var(--canvas);border-radius:10px}
+.beyond .read-back{text-align:center;font-weight:570;color:var(--deep)}
+.plan-heading{font:500 2rem/1.15 var(--book);margin:5px 8px 16px;color:var(--deep)}
+dialog.library{width:min(425px,94vw)}
+.unit-name{margin:20px 5px 6px 10px}
+.unit-name h3{font-size:1.04rem;color:var(--deep)}
+.unit-name p{margin:4px 0 8px;line-height:1.4;font-weight:400;font-size:.952rem;color:var(--secondary)}
+.path-status{padding:10px 5px 0;font-size:.915rem;color:var(--secondary)}
+.path-status .meter{max-width:35%}
+.path-status button{display:block;padding:9px 0;min-height:42px;text-align:left}
+.path-status .plan-resume{color:var(--action);font-weight:600}
+.pending{margin-left:auto;color:var(--secondary)}
+.nav .topic .name{text-wrap:pretty;flex:1}
+.lesson.review{padding-top:1.25rem}
+.practice-set .question{padding-top:19px}
+.practice-set .question .answers button{min-height:49px}
+.practice-set .challenge-card{border-top:1px solid var(--line);padding:19px 0 0}
+.practice-set .question .review-caption{font-size:1.02rem}
+.practice-set .subproblem{font:500 1.23rem/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.017em;color:var(--deep)}
+.practice-set .example{font-size:1rem}
+.practice-set .error-lines button{font-family:var(--book);font-size:1.14rem;line-height:1.45;justify-content:flex-start;min-height:53px}
+.practice-set .error-lines button span{font-family:system-ui,sans-serif}
+.practice-set .error-lines button.doubt{opacity:.6}
+.practice-set .explain{font-size:1rem}
+.practice-set .tinybar{margin-top:20px}
+.practice-set .primary{border-radius:12px}
+@media(max-width:650px){
+ .lesson.journey-page{padding:13px 5vw 28px}
+ .story-progress{font-size:.877rem;gap:.55rem}.story-progress button{flex:0 1 auto}.story-progress svg{flex:none}
+ .story-top h1{font-size:clamp(2.05rem,8.3vw,2.55rem)}.lead-question{font-size:1.055rem;margin-top:12px}
+ .scene-wrap{margin:15px auto 18px}
+ .scene-slider{gap:10px;font-size:.96rem;width:100%}
+ .guide-speaking{gap:11px;align-items:flex-start}
+ .guide-buttons{gap:0;flex-direction:column}
+ .guide-buttons .icon{width:41px;height:41px}
+ .guide-speaking .portrait{width:41px;height:41px}
+ .guide-options{margin:6px 0 0;gap:8px}
+ .guide-options button,.possibilities button{padding:10px 14px;flex:1 1 auto;min-width:6.5rem}
+ .guide-options button.reveal{padding:8px;font-size:.93rem}
+ .story-options{gap:4px 14px}.story-options button{font-size:.926rem}
+ .reading-nav button{font-size:.877rem}
+ .story-position:before{margin-right:.2rem}
+ .journey-page .story-options button svg{display:none}
+ .journey-page .story-options{margin-top:18px;padding-top:9px}
+ .live-try,.extension-story,.end-story{margin-top:18px;padding-top:22px}
+ .solution-lines{font-size:1.16rem}
+ .journey-page .class-plate{max-width:100%}
+ .topbar .header-tools .header-practice{padding:0 7px}
+ .subject .wide-title{display:none}
+ .practice-set .question .tinybar select{font-size:.96rem}
+ .journey .read-back{font-size:.97rem}
+}
+@media(max-width:480px){
+ .topbar .wordmark:has(+.subject){font-size:0;gap:0}
+ .brandgroup .subject:before{display:none}.topbar .brandgroup{gap:9px}
+ .topbar .header-tools .header-practice{font-size:.875rem}
+ .story-options button{font-size:.88rem}
+ .story-progress{gap:.5rem;font-size:.86rem}
+}
+@media(max-width:350px){.topbar:has(.header-practice) .import-trigger{display:none}.story-progress button>svg{display:none}}
+@media(prefers-reduced-motion:reduce){.journey *{scroll-behavior:auto!important;transition:none!important}}
+.practice-set .repair-context{font-size:1rem;margin:10px 0 0}.practice-set .continue-btn{white-space:normal}
+.practice-set .question .answers .wrong:disabled{opacity:.75;text-decoration:line-through}
+.practice-set .question button:disabled{cursor:default}
+.practice-set .question .answers button.right:disabled{opacity:1}
+.practice-set .review-caption{font-size:.99rem;color:var(--secondary);margin-block:6px}
+.practice-set .answers .wrong span{text-decoration:none}
+.practice-set h1{font:500 clamp(2rem,3.4vw,2.55rem)/1.18 var(--book);color:var(--deep)}
+.practice-set .challenge-card .xp{max-width:100%}
+
+.measurements,.practice-set .repair-measure{color:var(--secondary);font-size:.96rem;text-wrap:balance;line-height:1.5}
+.measurements{text-align:center;margin:-9px auto 23px;max-width:37rem}
+.practice-set .repair-measure{margin:6px 0}
+.practice-set .repair-figure{margin:12px 0 18px}
+.practice-set .repair-figure figure{width:min(100%,28rem);margin:8px auto}
+
+.think .evidence{display:block;width:min(100%,27.5rem);height:auto;margin:10px auto 14px;border-radius:12px;background:var(--canvas);font-family:var(--book)}
+
+.unit-block{border-bottom:1px solid var(--line)}
+.unit-block[open]{padding-bottom:14px}
+.unit-block summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:50px;cursor:pointer;border-radius:10px;padding:8px 10px;color:var(--fg);font-weight:580}
+.unit-block summary::-webkit-details-marker{display:none}
+.unit-block summary:hover{background:var(--hover)}
+.unit-block summary span{flex:1}
+.unit-block summary small{font-size:.87rem;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:450}
+.unit-block summary svg{color:var(--muted);flex:none}
+.unit-block[open]>summary svg{transform:rotate(180deg)}
+.unit-block>p{font-size:.94rem;line-height:1.42;color:var(--secondary);margin:0 10px 10px}
+.unit-block>h3{margin:18px 10px 5px;font-size:.87rem;font-weight:550;color:var(--accent)}
+.nav-scroll .unit-block .topic .name{white-space:normal;line-height:1.32}
+.practice-plate{width:min(100%,23rem);background:var(--canvas);margin:12px auto;border-radius:14px}
+.practice-plate svg{display:block;width:100%;height:auto;font-family:var(--book)}

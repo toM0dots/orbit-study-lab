@@ -1,0 +1,87 @@
+.shelf{width:min(100%,68rem);padding:clamp(2.7rem,9.6vh,7.6rem) clamp(1.5rem,5vw,4rem) 3rem;margin:0 auto}
+.shelf h1{font:500 clamp(2.6rem,4.6vw,3.45rem)/1.1 var(--book);color:var(--deep);letter-spacing:-.041em;line-height:1.16}
+.covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,2.85vw,2.1rem);margin-block:2.3rem 2.6rem}
+.cover{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;gap:1.17rem;border-radius:17px;min-width:0}
+.painting{width:100%;aspect-ratio:1/1;display:block;background-image:url("./plates/classrooms.png");background-size:301% auto;background-repeat:no-repeat;border-radius:5.7%;box-shadow:0 3px 8px #1a2f5110,0 1px 2px #1a2f5112}
+.cover-0{background-position:.06% center;background-color:#214374}
+.cover-1{background-position:50% center;background-color:#ffe2a4}
+.cover-2{background-position:99.94% center;background-color:#6ab7ad}
+.cover-text{display:flex;flex-direction:column;min-width:0;gap:5px}
+.class-name{font-weight:590;letter-spacing:-.029em;line-height:1.2;color:var(--deep);font-size:clamp(1.13rem,1.68vw,1.33rem);text-wrap:balance}
+.cover:hover .class-name,.shelf-tools button:hover{color:var(--action)}
+.card-detail,.continue{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.97rem;font-weight:400}
+.continue{color:var(--action);font-size:.925rem}
+.shelf-tools{padding:16px 0 0;border-top:1px solid var(--line);display:flex;gap:2.15rem;align-items:center}
+.shelf-tools button{min-height:44px;color:var(--secondary);font-size:.96rem}
+.shelf-tools svg,.personal svg{width:19px;height:19px}
+.personal{margin:0 0 22px;max-width:100%}
+.personal h2{margin-bottom:10px;letter-spacing:-.02em;color:var(--deep);font-size:1.15rem}
+.personal button{color:var(--copy);display:flex;width:100%;justify-content:flex-start;padding:10px 0;gap:12px;text-align:left}
+.personal button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.personal button small,.personal button svg{color:var(--secondary);font-size:.9rem}
+.unit-name{color:var(--secondary);font-size:.86rem;margin:18px 0 4px 12px;letter-spacing:0;font-weight:600}
+.nav .topic .name{white-space:normal;text-wrap:balance;overflow-wrap:anywhere}
+dialog.library{width:min(370px,95vw)}
+.nav .brand .textbtn{font-size:1.14rem;min-height:44px}
+.lesson figure.class-plate{width:100%;max-width:min(38.5rem,71vh);margin:24px auto 16px;background:var(--canvas);border-radius:16px}
+.class-plate svg{width:100%;font-family:var(--book);height:auto;font-variant-numeric:lining-nums tabular-nums}
+.question figure.class-plate,.visual-flash figure.class-plate{max-width:26rem;margin:0 auto 1rem}
+.visual-flash .plate,.question .plate{max-width:32rem}
+.teacher-page .page-meta{padding:8px 0 15px}
+.page-meta p{margin-top:6px;color:var(--muted);font-size:1rem;line-height:1.4}
+.teacher-page img{width:100%;height:auto;display:block;max-height:50vh;object-fit:contain;border-radius:9px;background:var(--tray);border:1px solid var(--line)}
+.teacher-page>a{display:block}
+.teacher-page .between{margin-top:15px;flex-wrap:wrap}
+.more-books{border-top:1px solid var(--line);margin-top:23px;padding-top:16px}
+.more-books h3{font-size:1.05rem}
+.more-books button{padding:10px 0;display:flex;justify-content:space-between;width:100%;text-align:left;color:var(--copy);font-size:.96rem}
+.more-books button:hover{color:var(--action)}
+.unbroken{white-space:nowrap}
+@media(max-width:560px){.wide-title{display:none}}
+.lesson .folio .place{min-width:auto}
+@media(max-width:850px) and (min-width:681px){
+ .shelf{padding:9vh 4.5vw 2rem}
+ .covers{gap:1.1rem}
+ .class-name{font-size:1.06rem}
+ .card-detail{font-size:.89rem}
+}
+@media(max-width:680px){
+ .shelf{padding:2.35rem 6vw 2rem}
+ .shelf h1{font-size:2.55rem}
+ .covers{grid-template-columns:1fr;margin:1.65rem 0 2rem;gap:1.35rem}
+ .cover{display:grid;grid-template-columns:clamp(91px,27.6vw,135px) minmax(0,1fr);align-items:center;gap:1.1rem;border-radius:10px}
+ .painting{border-radius:13%}
+ .class-name{font-size:1.18rem;line-height:1.19}
+ .card-detail,.continue{font-size:.905rem}
+ .shelf-tools{gap:0;justify-content:space-between;padding-top:12px}
+ .shelf-tools button{font-size:.895rem;gap:6px}
+ .shelf-tools svg{width:17px}
+ .lesson figure.class-plate{margin:28px -3% 19px;width:106%}
+ .lesson .unit-label{display:none}
+ .lesson .question .class-plate,.lesson .visual-flash .class-plate{margin:0 -6% 16px;width:112%}
+ .subject span{font-size:.88rem}
+ .lesson .flash .plate:has(.throw-frame){width:100%;margin-inline:0}
+}
+@media(max-width:375px){
+ .shelf{padding-top:1.65rem}
+ .cover{gap:14px}
+ .class-name{font-size:1.04rem}
+ .shelf-tools svg{display:none}
+ .covers{gap:1rem}
+}
+
+.practice-set h1:focus{outline:0}
+.practice-set .review-caption{margin:0 0 14px;line-height:1.48}
+.practice-set .tinybar{gap:8px;flex-wrap:wrap}
+.practice-set .results{border-top:1px solid var(--line);padding-top:24px}
+.practice-set .results .review-source{display:block;padding:8px 0;text-align:left}
+.practice-set .results .secondary{margin-top:22px}
+.practice-set .results p{line-height:1.55;color:var(--copy);margin-bottom:14px}
+.practice-set .question .answers:has(> :last-child:nth-child(2)){grid-template-columns:1fr 1fr}
+.practice-set .question .answers button:disabled{cursor:default}
+@media(max-width:520px){
+ .practice-set .question .answers:has(> :last-child:nth-child(2)){grid-template-columns:1fr}
+ .practice-set .tinybar{margin-top:16px;font-size:.87rem}
+ .practice-set .tinybar select{font-size:.9rem}
+ .practice-set .question .answers button{padding:9px 12px}
+}

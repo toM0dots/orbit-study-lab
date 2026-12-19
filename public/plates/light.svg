@@ -1,0 +1,30 @@
+<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <radialGradient id="night" cx=".54" cy=".42" r=".74"><stop stop-color="#db9060"/><stop offset=".23" stop-color="#9b5970"/><stop offset=".53" stop-color="#554069"/><stop offset="1" stop-color="#172346"/></radialGradient>
+ <radialGradient id="heat"><stop stop-color="#fff6be"/><stop offset=".6" stop-color="#ffc054" stop-opacity=".7"/><stop offset="1" stop-color="#f88522" stop-opacity="0"/></radialGradient>
+ <linearGradient id="glass" x1=".1" x2=".9" y2=".8"><stop stop-color="#fff5cb"/><stop offset=".53" stop-color="#ffd578"/><stop offset="1" stop-color="#ff963a"/></linearGradient>
+ <linearGradient id="brass"><stop stop-color="#9d493c"/><stop offset=".33" stop-color="#ffc271"/><stop offset=".6" stop-color="#ffd982"/><stop offset="1" stop-color="#bf5535"/></linearGradient>
+ <filter id="paper"><feTurbulence baseFrequency=".64" numOctaves="3" type="fractalNoise" stitchTiles="stitch"/></filter>
+ <path id="spark" d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17" fill="#ffdfa2"/>
+ </defs>
+ <path d="M0 0H600V600H0Z" fill="url(#night)"/>
+ <g fill="none" stroke="#ffc377" stroke-width="1.8" opacity=".53">
+ <circle cx="321" cy="248" r="230"/><circle cx="321" cy="248" r="176"/>
+ <path d="M-20 455Q307 518 623 198M-15 408Q289 444 633 162M-18 361Q281 370 616 139"/>
+ </g>
+ <circle cx="321" cy="248" r="220" fill="url(#heat)"/>
+ <g transform="rotate(23 300 300)" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M300 470C324 569 84 516 120 716" stroke="#161837" stroke-width="26" fill="none"/>
+  <path d="M300 470C324 569 84 516 120 716" stroke="#a96969" stroke-width="3" fill="none"/>
+  <path d="M238 382C233 334 169 313 169 225A131 131 0 1 1 431 225C431 313 367 334 362 382Z" fill="url(#glass)" stroke="#fff0ac" stroke-width="6"/>
+  <path d="M193 220Q196 156 259 128" fill="none" stroke="#fffdeb" stroke-width="12"/>
+  <path d="M195 251L196 256" stroke="#fffceb" stroke-width="10"/>
+  <path d="M277 385L243 223M323 385L357 223" stroke="#af502a" stroke-width="8"/>
+  <path d="M243 223L261 246L280 213L300 246L320 213L339 246L357 223" stroke="#fffcec" stroke-width="12" fill="none"/>
+  <path d="M242 380L253 455Q299 501 347 455L357 381" fill="#36274b"/>
+  <g stroke="url(#brass)" stroke-width="17"><path d="M239 380H361M241 408L357 398M246 432L353 422M253 455L347 446"/></g>
+  <path d="M300 61V30M176 101L154 76M426 101L448 76M126 227H93M472 227H503M148 343L117 362M450 343L481 362" stroke="#ffe296" stroke-width="8"/>
+ </g>
+ <use href="#spark" x="104" y="194"/><use href="#spark" x="428" y="488"/><use href="#spark" x="507" y="398"/><use href="#spark" x="183" y="75"/>
+ <path d="M0 0H600V600H0Z" filter="url(#paper)" opacity=".16" style="mix-blend-mode:soft-light"/>
+</svg>

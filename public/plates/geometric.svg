@@ -1,0 +1,16 @@
+<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="earth" x1=".1" y1=".02" x2=".75" y2="1"><stop stop-color="#edaa78"/><stop offset=".55" stop-color="#c6583e"/><stop offset="1" stop-color="#8b302d"/></linearGradient>
+ <linearGradient id="paper" x1=".3" y1="0" x2=".75" y2=".98"><stop stop-color="#fff9db"/><stop offset="1" stop-color="#ffd08b"/></linearGradient>
+ <linearGradient id="ink" x2=".25" y2="1"><stop stop-color="#25556a"/><stop offset="1" stop-color="#192841"/></linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path d="M0 0h600v600H0z" fill="url(#earth)"/>
+<g fill="none" stroke="#ffdfbe" opacity=".68" stroke-width="2"><circle cx="300" cy="300" r="271"/><circle cx="300" cy="300" r="215"/><path d="M300 0v600M0 300h600M0 473L600 127M0 127L600 473"/></g>
+<path d="M300 85 114 407.5 486 407.5Z" fill="url(#paper)"/>
+<path d="M300 85 486 407.5 300 300Z" fill="#f58b52"/>
+<path d="M114 407.5 300 300 486 407.5A215 215 0 0 1 114 407.5" fill="url(#ink)"/>
+<circle cx="300" cy="300" r="107.5" fill="url(#earth)"/>
+<g fill="none" stroke="#fff4cf" stroke-width="2.5"><circle cx="300" cy="300" r="107.5"/><path d="M114 407.5H486L300 85Z"/><path d="M300 85V300L486 407.5M300 300L114 407.5"/></g>
+<g fill="#fff3d0"><circle cx="300" cy="85" r="10"/><circle cx="114" cy="407.5" r="10"/><circle cx="486" cy="407.5" r="10"/><circle cx="300" cy="300" r="9"/></g><path d="M0 0h600v600H0z" filter="url(#grain)" opacity=".14"/>
+</svg>
