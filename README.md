@@ -1,12 +1,18 @@
 # Orbit
 
-[Open Orbit Study Lab](https://orbit-study-lab.tom0dota.chatgpt.site) · No sign-in required.
+[Open Orbit Study Lab](https://tom0dots.github.io/orbit-study-lab/) · No sign-in required.
 
 Orbit is a browser-based course workspace. It has a static deployment and a desktop build for distribution as a digital download. It makes no calls to a paid inference service. It has no account management, payment service or license server.
 
+## GitHub Pages
+
+Course progress and imported files are stored by your browser for this address. Data saved on a different host or device stays there.
+
+The [Pages workflow](https://github.com/toM0dots/orbit-study-lab/actions/workflows/pages.yml) builds and tests changes pushed to `main` and publishes `dist/` after a successful build. Markdown-only changes skip deployment. Use **Run workflow** on `main` to republish. Keep private materials out of the repository and use relative asset paths so the app works under `/orbit-study-lab/`.
+
 ## Build
 
-Use Node 24 and npm. Run npm ci, npm test, npm run build and npm start to open the static version locally at http://127.0.0.1:8080. The build copies the OCR, math, audio, model runtime and PDF assets. Retain notices.txt and all nested notices.
+Use Node 24 and npm. Run `npm ci --ignore-scripts`, `npm test`, `npm run build` and `npm start` to open the static version locally at http://127.0.0.1:8080. The build copies the OCR, math, audio, model runtime and PDF assets. Retain notices.txt and all nested notices.
 
 To produce the desktop edition after building, run node portable.mjs /absolute/path/to/a/new/Orbit. Zip that directory, including all files and nested folders. Open-Orbit.html uses embedded workers and is intended to be opened in a desktop browser after extraction. Test local disk permissions on your target system. The language models download separately. For restricted browsers, prefer HTTPS hosting.
 
